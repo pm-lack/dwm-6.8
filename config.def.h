@@ -4,6 +4,7 @@
 #define TERMINAL "st"
 #define TERMCLASS "St"
 #define THUNAR "thunar"
+#define DISCORD "vesktop"
 #define BROWSER "librewolf"
 
 /* appearance */
@@ -13,8 +14,8 @@ static const int swallowfloating    = 0;        /* 1 means swallow floating wind
 static const int swterminheritfs    = 1;        /* 1 terminal inherits fullscreen on unswallow, 0 otherwise */
 static const int showbar            = 1;        /* 0 means no bar */
 static const int topbar             = 1;        /* 0 means bottom bar */
-static const char *fonts[]          = { "Misc Tamzen:size=10" };
-static const char dmenufont[]       = "Misc Tamzen:size=10";
+static const char *fonts[]          = { "Misc Tamzen:size=13" };
+static const char dmenufont[]       = "Misc Tamzen:size=13";
 static const char col_gray1[]       = "#424242";
 static const char col_gray2[]       = "#575757";
 static const char col_gray3[]       = "#e4e4e4";
@@ -76,7 +77,7 @@ static const Key keys[] = {
 	{ MODKEY,			XK_y,      setlayout,      {.v = &layouts[1]} }, /* toggle */
 	{ MODKEY,           		XK_f,      togglefullscr,  {0} },
 	{ MODKEY,                       XK_b,      togglebar,      {0} },
-	{ MODKEY,			XK_d,      spawn,          {.v = (const char*[]){ "dmenu_run", NULL } } },
+	{ MODKEY,             		XK_d,      spawn,   	   {.v = (const char*[]){ "dmenu_run_filtered", NULL } } },
 	{ MODKEY|ShiftMask,		XK_d,      spawn,          {.v = (const char*[]){ "dmenu_run", NULL } } },
 	{ MODKEY,            		XK_Return, spawn,          {.v = termcmd } },
 	{ MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
@@ -128,6 +129,7 @@ static const Key keys[] = {
 	{ MODKEY,			XK_F4,     spawn,          SHCMD(TERMINAL " -e pulsemixer; kill -44 $(pidof dwmblocks)") },
 	{ MODKEY,			XK_F11,    spawn,          SHCMD("mpv --untimed --no-cache --no-osc --no-input-default-bindings --profile=low-latency --input-conf=/dev/null --title=webcam $(ls /dev/video[0,2,4,6,8] | tail -n 1)") },
 	{ MODKEY,			XK_t,      spawn,          {.v = (const char*[]){ THUNAR, NULL } } },
+	{ MODKEY|ShiftMask,		XK_v,          spawn,                  {.v = (const char*[]){ DISCORD, NULL } } },
 	{ MODKEY|ShiftMask,		XK_b,          spawn,                  {.v = (const char*[]){ BROWSER, NULL } } },
 
 #include <X11/XF86keysym.h>
